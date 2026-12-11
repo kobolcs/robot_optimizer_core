@@ -54,16 +54,16 @@ jobs:
           - {python-version: "3.14", tox-env: py314, os: macos-latest, experimental: true}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           allow-prereleases: ${{ matrix.python-version == '3.14' }}
           cache: pip
 
       - name: Cache tox environments
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: .tox
           # uv.lock added so lock-file changes bust the tox cache correctly.
@@ -79,7 +79,7 @@ jobs:
 
       - name: Upload coverage to Codecov
         if: ${{ always() }}
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./coverage.xml
@@ -89,7 +89,7 @@ jobs:
       - name: Upload coverage artifact (consumed by sonar.yml)
         # Only upload once — from the canonical ubuntu/3.12 run.
         if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: coverage-xml
           path: coverage.xml
@@ -98,15 +98,15 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Cache tox environments
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: .tox
           key: tox-quality-${{ hashFiles('tox.ini', 'pyproject.toml', 'uv.lock') }}
