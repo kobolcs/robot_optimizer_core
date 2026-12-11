@@ -17,7 +17,7 @@ are supported for **90 days** after a new major release is published to PyPI.
 
 1. Go to the [Security tab](https://github.com/kobolcs/robot_optimizer_core/security)
    of this repository.
-2. Click **"Report a vulnerability"**.
+2. If available, click **"Report a vulnerability"**. If the button is missing, use the contact option below to request a private reporting channel.
 3. Fill in the template with as much detail as possible:
    - Affected version(s)
    - Steps to reproduce
@@ -26,15 +26,11 @@ are supported for **90 days** after a new major release is published to PyPI.
 
 GitHub will keep the report private until a fix is released.
 
-### Option 2 – Email
+### Option 2 – Request a private reporting channel
 
-Send a PGP-encrypted (preferred) or plain-text email to:
+If GitHub private reporting is unavailable, use the maintainer's [contact page](https://kobolcs.github.io/contact/) to request a private reporting channel. Wait for confirmation of that channel before sending sensitive reproduction details.
 
-```
-kobolcs@users.noreply.github.com
-```
-
-Include the word **SECURITY** in the subject line.
+GitHub `users.noreply.github.com` addresses are commit-attribution addresses, not security reporting inboxes. Do not send vulnerability reports there or include exploit details in public issues.
 
 ## Response Timeline
 
