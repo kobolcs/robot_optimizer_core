@@ -28,8 +28,8 @@ jobs:
     name: Quarantined test suite
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -42,7 +42,7 @@ jobs:
         continue-on-error: true
       - name: Check quarantine age (flag tests >14 days old)
         run: python ci/check_quarantine_age.py tests/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: quarantine-report
@@ -53,8 +53,8 @@ jobs:
     name: Performance regression baseline
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -64,7 +64,7 @@ jobs:
         run: |
           python -m pytest tests/ -m performance \
             --no-cov -q --tb=short --timeout=120
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: performance-results
@@ -75,8 +75,8 @@ jobs:
     name: Schema drift detection (hard block)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -86,7 +86,7 @@ jobs:
         run: |
           python -m pytest tests/contracts/ -m contract \
             --no-cov -q --tb=long --timeout=30
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: schema-drift-report
